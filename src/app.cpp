@@ -14,6 +14,7 @@
 #include <SDL2/SDL.h>
 #endif
 
+#include <algorithm>
 #include <filesystem>
 #include <thread>
 
@@ -234,7 +235,22 @@ static std::shared_ptr<GaussianCloud> LoadGaussianCloud(const std::string& plyFi
     options.exportFullSH = true;
 #endif
     auto gaussianCloud = std::make_shared<GaussianCloud>(options);
-    if (!gaussianCloud->ImportPly(plyFilename))
+
+    // Route based on file extension
+    std::string ext = plyFilename.substr(plyFilename.find_last_of('.') + 1);
+    std::transform(ext.begin(), ext.end(), ext.begin(), ::tolower);
+
+    bool loaded = false;
+    if (ext == "spz")
+    {
+        loaded = gaussianCloud->ImportSpz(plyFilename);
+    }
+    else
+    {
+        loaded = gaussianCloud->ImportPly(plyFilename);
+    }
+
+    if (!loaded)
     {
         Log::E("Error loading GaussianCloud!\n");
         return nullptr;

@@ -9,6 +9,7 @@
     "nlohmann-json",
     "eigen3",
     "tracy",
-    "openxr-loader"
+    "openxr-loader",
+    "zlib"
   ]
 }

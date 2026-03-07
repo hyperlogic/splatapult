@@ -26,6 +26,7 @@ public:
     GaussianCloud(const Options& options);
 
     bool ImportPly(const std::string& plyFilename);
+    bool ImportSpz(const std::string& spzFilename);
     bool ExportPly(const std::string& plyFilename) const;
 
     void InitDebugCloud();
