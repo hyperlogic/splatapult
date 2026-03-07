@@ -53,12 +53,22 @@ else()
     set(TRACY_LIBRARIES, "")
 endif()
 
+# zlib (for spz format support)
+find_package(ZLIB REQUIRED)
+
 # openxr-loader
 find_package(OpenXR CONFIG REQUIRED)
 
+# spz (Niantic .spz gaussian splat format)
+set(SPZ_DIR ${CMAKE_SOURCE_DIR}/third_party/spz/src/cc)
+
 # src
 include_directories(src)
+include_directories(${SPZ_DIR})
 add_executable(${PROJECT_NAME}
+    ${SPZ_DIR}/load-spz.cc
+    ${SPZ_DIR}/splat-types.cc
+    ${SPZ_DIR}/splat-c-types.cc
     src/core/binaryattribute.cpp
     src/core/debugrenderer.cpp
     src/core/framebuffer.cpp
@@ -102,6 +112,7 @@ if(WIN32)
             GLEW::GLEW
             glm::glm
             PNG::PNG
+            ZLIB::ZLIB
             nlohmann_json::nlohmann_json
             Eigen3::Eigen
             OpenXR::headers
@@ -115,6 +126,7 @@ if(WIN32)
             GLEW::GLEW
             glm::glm
             PNG::PNG
+            ZLIB::ZLIB
             nlohmann_json::nlohmann_json
             Eigen3::Eigen
             Tracy::TracyClient
